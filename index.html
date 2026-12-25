@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.pathname==='/Klidne-vanoce')history.replaceState(null,'','/Klidne-vanoce/'+location.search+location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a251e">
+  <title>Štědrovečerní výprava – Vánoce v českém lese</title>
+  <meta name="description" content="Štědrý den v zasněženém českém lese ve 3D. Dědek utekl babce i Vánocům, kácí stromek, hledá houby na kubu a hádá se s každým, koho potká.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:url" content="https://theodorjl.github.io/Klidne-vanoce">
+  <meta property="og:title" content="Štědrovečerní výprava – Vánoce v českém lese">
+  <meta property="og:description" content="Sežeň babce stromek a houby na kubu, vynadej všem, co ti lezou do lesa, a zjisti, co se to čadí za pasekou. Hraj přímo v prohlížeči.">
+  <meta property="og:image" content="https://theodorjl.github.io/Klidne-vanoce/og-vyprava.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Muž v červeném obleku sedí s pytlem ve sněhu před kouřícím bunkrem, vedle něj název Štědrovečerní výprava.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/Klidne-vanoce/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/Klidne-vanoce/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/Klidne-vanoce/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Štědrovečerní výprava">
+  <link rel="preload" href="/Klidne-vanoce/vendor/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="/Klidne-vanoce/startup.js"></script>
+  <link rel="modulepreload" href="/Klidne-vanoce/vendor/three.core.min.js">
+  <link rel="modulepreload" href="/Klidne-vanoce/vendor/three.module.min.js">
+  <link rel="stylesheet" href="/Klidne-vanoce/game.css">
+</head>
+<body>
+  <main id="home">
+    <img id="poster" alt="" fetchpriority="high">
+    <div id="living" aria-hidden="true"></div>
+    <div class="titleBlock">
+      <h1>Štědrovečerní <span>výprava</span></h1>
+      <div class="titleLinks">
+        <button class="start" data-do="start">
+          <span>Hurá do lesa</span>
+          <svg aria-hidden="true" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H29M20 2l9 8-9 8"/></svg>
+        </button>
+        <nav aria-label="Průvodce hrou">
+          <button data-do="month" hidden><i data-icon="tree"></i>Nová výprava</button>
+          <button data-do="atlas"><i data-icon="book"></i>Atlas hub</button>
+          <button data-do="help"><i data-icon="help"></i>Jak hrát</button>
+          <button data-do="performanceSettings">Sdílení dat</button>
+          <button data-do="bugReport" hidden>Nahlásit chybu</button>
+        </nav>
+      </div>
+    </div>
+    <div class="corner">
+      <span class="gameVersion">Verze hry</span>
+      <button data-do="sound" aria-label="Vypnout zvuk" title="Vypnout zvuk"><i data-icon="sound"></i></button>
+      <button data-do="full" aria-label="Celá obrazovka" title="Celá obrazovka"><i data-icon="full"></i></button>
+    </div>
+  </main>
+  <div id="forest" hidden>
+    <canvas id="world" aria-label="Český les. Pohyb klávesami WASD, rozhlížení myší, tažením nebo šipkami, E prozkoumá nález."></canvas>
+    <div class="shade"></div>
+    <button id="menu" class="circle" data-do="pause" aria-label="Nabídka výpravy" title="Nabídka (Tab nebo Esc)"><i data-icon="pause"></i></button>
+    <div id="reticle" aria-hidden="true"></div>
+    <button id="action" data-do="act" hidden><kbd>E</kbd><i data-icon="look"></i><span>Dokončit výpravu</span></button>
+    <button id="loadpack" class="cue" data-do="basket" hidden><i data-icon="basket"></i><span id="score" role="status"></span></button>
+    <button id="waypoint" class="cue" data-do="walk" hidden><i aria-hidden="true"></i><kbd hidden>Mezerník</kbd><span></span></button>
+    <div id="joystick"><div></div></div>
+    <button id="duck" data-do="duck" class="circle" aria-label="Přikrčit se" title="Přikrčit se (C)"><i data-icon="duck"></i></button>
+  </div>
+  <div id="loading" hidden role="status" aria-label="Načítání výpravy">
+    <img alt="">
+    <span class="percent" aria-live="off">0 %</span>
+    <div class="footprints" aria-hidden="true">
+      <svg viewBox="0 0 140 54">
+        <defs><path id="sole" d="M-5-3C-6-10-3-15 1-15C5-15 7-11 6-5L4 3H-4ZM-4 5H4L4 9Q4 14 0 14Q-4 14-4 9Z"/></defs>
+        <use href="#sole" transform="translate(17 39) rotate(92) scale(.93)"/>
+      </svg>
+      <svg viewBox="0 0 140 54"><use href="#sole" transform="translate(44 17) rotate(65) scale(-.87 .87)"/></svg>
+      <svg viewBox="0 0 140 54"><use href="#sole" transform="translate(71 34) rotate(94) scale(.83)"/></svg>
+      <svg viewBox="0 0 140 54"><use href="#sole" transform="translate(97 12) rotate(64) scale(-.78 .78)"/></svg>
+      <svg viewBox="0 0 140 54"><use href="#sole" transform="translate(121 27) rotate(90) scale(.72)"/></svg>
+    </div>
+  </div>
+  <div id="objective" role="status" hidden>
+    <i data-icon="basket"></i>
+    <span>Nasbírej <b><span id="goalCount"></span> jedlých hub</b> a vrať se k rozcestníku.</span>
+  </div>
+  <dialog id="dialog" aria-labelledby="modalHeading"><div id="sheet"></div></dialog>
+  <div id="notice" role="status" hidden></div>
+  <noscript>Ke hře je potřeba zapnout JavaScript.</noscript>
+  <script defer src="/Klidne-vanoce/version.js"></script>
+  <script type="module" src="/Klidne-vanoce/app.js"></script>
+</body>
+</html>
